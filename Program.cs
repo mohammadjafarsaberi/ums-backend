@@ -10,8 +10,11 @@ builder.Services.AddDbContext<UniversityDbContext>(
         o => o.MigrationsHistoryTable("__efMigrationsHistory")
 ).UseSnakeCaseNamingConvention());
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.Configure<RouteOptions>(options =>
+{
+    options.LowercaseUrls = true;
+});
+
 builder.Services.AddOpenApi();
 builder.Services.AddControllers();
 

@@ -4,6 +4,7 @@ using UMS.Data;
 using UMS.Dtos;
 using UMS.Dtos.Reponses;
 using UMS.Mapping;
+using UMS.Services;
 
 namespace UMS.Controllers;
 
@@ -12,12 +13,10 @@ namespace UMS.Controllers;
 public class CoursesController(UniversityDbContext db) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
-    {
-        var courses = await db.Courses.AsNoTracking().OrderByDescending(entity => entity.Id).ToListAsync(cancellationToken);
-        var response = courses.Select(CourseMappings.ToResponse).ToList();
-        return Ok(new ApiResponse<CourseResponse>(response));
-    }
+    public Task<ActionResult<PagedResponse<CourseResponse>>> GetAll(
+        [FromQuery] QueryRequest query, CancellationToken cancellationToken) =>
+        db.Courses.ToPageResultAsync(
+            db.Model, this, query with { SortBy = query.SortBy ?? "-id" }, CourseMappings.ToResponse, cancellationToken);
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<CourseResponse>> GetById(int id, CancellationToken cancellationToken)
