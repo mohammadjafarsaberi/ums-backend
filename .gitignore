@@ -1,0 +1,30 @@
+# .NET build and test output
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.log
+
+# Local IDE settings and caches
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.lscache
+
+# Local SQLite databases and sidecar files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Local environment files and configuration overrides
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.p12
